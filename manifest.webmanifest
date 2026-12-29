@@ -1,0 +1,29 @@
+{
+  "name": "Collie.dev · Code Fauna",
+  "short_name": "Collie.dev",
+  "description": "Programar com agentes de IA sem perder o controle, num jogo gratuito.",
+  "lang": "pt-BR",
+  "start_url": "/collie-dev/",
+  "scope": "/collie-dev/",
+  "display": "standalone",
+  "background_color": "#1b3a33",
+  "theme_color": "#5d3820",
+  "icons": [
+    {
+      "src": "img/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
