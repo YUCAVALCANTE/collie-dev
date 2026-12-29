@@ -1,0 +1,160 @@
+{
+ "mundos": [
+  {
+   "nome_pt": "Apito",
+   "nome": "Whistle",
+   "ato": 1,
+   "missao": {
+    "pt": "Descubra por que o código que parece certo quebra num dia de chuva, e aprenda a pedir prova em vez de promessa.",
+    "en": "Find out why code that looks right breaks on a rainy day, and learn to ask for proof instead of promises."
+   },
+   "sabe": {
+    "pt": "Explicar o que um agente faz, ler a trilha dele e separar o que ele **afirma** do que dá para **conferir**.",
+    "en": "Explain what an agent does, read its trail and tell what it **claims** from what can be **checked**."
+   }
+  },
+  {
+   "nome_pt": "Bilhete",
+   "nome": "Brief",
+   "ato": 1,
+   "missao": {
+    "pt": "“Arruma a porteira” deu errado. Refaça o bilhete até voltar só o que a Nina precisa.",
+    "en": "“Fix the gate” went wrong. Rework the brief until only what Nina needs comes back."
+   },
+   "sabe": {
+    "pt": "Escrever um pedido com **objetivo, lugar, limite, exemplo e aceite**, e cortar uma tarefa grande em fatias.",
+    "en": "Write a request with a **goal, place, limit, example and acceptance**, and cut a big task into slices."
+   }
+  },
+  {
+   "nome_pt": "Campo",
+   "nome": "Field",
+   "ato": 1,
+   "missao": {
+    "pt": "O Ajudante só conhece o que está no cercado. Escolha o que entra, e deixe os segredos do lado de fora.",
+    "en": "The Helper only knows what's in the pen. Choose what goes in, and leave the secrets outside."
+   },
+   "sabe": {
+    "pt": "Escolher o **contexto** de uma tarefa, escrever um arquivo de instruções útil e proteger **segredos**.",
+    "en": "Choose the **context** for a task, write a useful instruction file and protect **secrets**."
+   }
+  },
+  {
+   "nome_pt": "Rastros",
+   "nome": "Tracks",
+   "ato": 2,
+   "missao": {
+    "pt": "Toda mudança deixa rastro. Leia linha por linha e ache o que veio sem ser chamado.",
+    "en": "Every change leaves tracks. Read them line by line and find what came along uninvited."
+   },
+   "sabe": {
+    "pt": "Ler um **diff** com método e achar efeito colateral, mudança fora do pedido e verificação que sumiu.",
+    "en": "Read a **diff** methodically and spot side effects, changes outside the request and checks that vanished."
+   }
+  },
+  {
+   "nome_pt": "Prova",
+   "nome": "Proof",
+   "ato": 2,
+   "missao": {
+    "pt": "Uma prova que passa sempre não prova nada. Escreva a que pega o defeito.",
+    "en": "A test that always passes proves nothing. Write the one that catches the defect."
+   },
+   "sabe": {
+    "pt": "Escrever um teste que **falha primeiro**, cobrir as **bordas** e perceber quando o teste foi enfraquecido.",
+    "en": "Write a test that **fails first**, cover the **edges** and notice when a test has been weakened."
+   }
+  },
+  {
+   "nome_pt": "Faro",
+   "nome": "Nose",
+   "ato": 2,
+   "missao": {
+    "pt": "O sistema erra só às vezes. Reproduza, levante uma hipótese por vez e saiba a hora de parar.",
+    "en": "The system only fails sometimes. Reproduce it, take one hypothesis at a time and know when to stop."
+   },
+   "sabe": {
+    "pt": "Depurar com o agente: **reproduzir, isolar, testar a hipótese**, e sair do círculo quando ele se repete.",
+    "en": "Debug with the agent: **reproduce, isolate, test the hypothesis**, and get out of the loop when it repeats itself."
+   }
+  },
+  {
+   "nome_pt": "Celeiro Velho",
+   "nome": "Old Barn",
+   "ato": 2,
+   "missao": {
+    "pt": "O código de 1998 ainda sustenta a fazenda. Mude sem derrubar, e descubra por que aquela regra estranha existe.",
+    "en": "The 1998 code still holds up the farm. Change it without bringing it down, and find out why that odd rule exists."
+   },
+   "sabe": {
+    "pt": "Fixar o comportamento atual com testes, **refatorar em passos pequenos** e respeitar regras que ninguém escreveu.",
+    "en": "Pin down current behaviour with tests, **refactor in small steps** and respect rules nobody wrote down."
+   }
+  },
+  {
+   "nome_pt": "Cerca",
+   "nome": "Fence",
+   "ato": 3,
+   "missao": {
+    "pt": "Até onde o Ajudante pode ir sozinho? Levante a cerca antes de abrir a porteira.",
+    "en": "How far can the Helper go on its own? Put up the fence before opening the gate."
+   },
+   "sabe": {
+    "pt": "Dar **o menor acesso que serve**, separar o que se desfaz do que não se desfaz e aprovar lendo.",
+    "en": "Give **the least access that works**, tell what can be undone from what can't, and read before approving."
+   }
+  },
+  {
+   "nome_pt": "Lobo",
+   "nome": "Wolf",
+   "ato": 3,
+   "missao": {
+    "pt": "Tem uma ordem escondida no arquivo e um pacote que ninguém conhece. Alguém quer entrar.",
+    "en": "There's an order hidden in the file and a package nobody knows. Someone wants in."
+   },
+   "sabe": {
+    "pt": "Reconhecer **instrução escondida**, pacote falso, ferramenta com acesso demais e dúvida de **licença**.",
+    "en": "Recognise **hidden instructions**, fake packages, tools with too much access and **licence** doubts."
+   }
+  },
+  {
+   "nome_pt": "Balança",
+   "nome": "Scale",
+   "ato": 3,
+   "missao": {
+    "pt": "Foi rápido mesmo? Ponha na balança o tempo de pedir, ler, corrigir e refazer.",
+    "en": "Was it really fast? Put the time spent asking, reading, fixing and redoing on the scale."
+   },
+   "sabe": {
+    "pt": "Medir **o custo inteiro** de uma tarefa, comparar com honestidade e decidir quando fazer com as próprias mãos.",
+    "en": "Measure **the full cost** of a task, compare honestly and decide when to do it yourself."
+   }
+  },
+  {
+   "nome_pt": "Rebanho",
+   "nome": "Flock",
+   "ato": 4,
+   "missao": {
+    "pt": "Três ajudantes ao mesmo tempo parecem três vezes mais rápido. Até dois abrirem a mesma porteira.",
+    "en": "Three helpers at once sound three times faster. Until two of them open the same gate."
+   },
+   "sabe": {
+    "pt": "Dividir trabalho entre agentes sem **conflito**, integrar com testes e saber **quem responde** pelo resultado.",
+    "en": "Split work between agents without **conflicts**, integrate with tests and know **who answers** for the result."
+   }
+  },
+  {
+   "nome_pt": "Volta para Casa",
+   "nome": "Homecoming",
+   "ato": 4,
+   "missao": {
+    "pt": "Uma mudança de verdade, do pedido da Nina até o dia seguinte no ar. Agora é tudo junto.",
+    "en": "A real change, from Nina's request to the day after it goes live. Now it all comes together."
+   },
+   "sabe": {
+    "pt": "Levar uma mudança do **pedido à entrega**: plano, prova, revisão, descrição, publicação e volta atrás.",
+    "en": "Take a change from **request to delivery**: plan, proof, review, description, release and rollback."
+   }
+  }
+ ]
+}
