@@ -14,7 +14,7 @@ Jogo gratuito para aprender a **programar com agentes de IA** sem perder o contr
 - **O Ajudante, um agente simulado**: a pessoa muda o bilhete ou a cerca e vê o que volta. Nenhuma IA roda no jogo, e ele diz isso.
 - **Python de verdade no navegador** (Pyodide, em um worker): a pessoa escreve testes que precisam pegar versões erradas do código.
 - **Meus combinados**: cada missão rende uma instrução, e no fim a pessoa baixa o próprio `AGENTS.md`.
-- Português e inglês, celular e computador, teclado e leitor de tela, sem instalar nada. Certificado gratuito de 18 horas.
+- Português e inglês, celular e computador, teclado e leitor de tela, sem instalar nada. Certificado gratuito de 14 horas.
 - Nenhuma ferramenta comercial é recomendada. As fontes ficam em “Fontes e limites”, com data.
 
 ## Como rodar
