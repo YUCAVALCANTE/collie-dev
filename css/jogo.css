@@ -89,3 +89,7 @@ dialog { border: 28px solid #0000; border-image: url(../img/moldura.webp) 46 / 2
 .provedores { display: grid; gap: .5rem; margin: 1rem 0; } .provedores .btn { width: 100%; } .conta-corpo .erro { color: var(--coral); } .inicial { width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--verde); color: var(--tinta); text-shadow: none; }
 .foco-barra.vazia { visibility: hidden; }
 .pf-passos li { break-inside: avoid; }
+
+/* janela de entrar: ícone do tamanho do texto */
+.marca-prov { width: 22px; height: 22px; flex: none; }
+.provedores .btn { display: flex; align-items: center; justify-content: center; gap: .7rem; width: 100%; }

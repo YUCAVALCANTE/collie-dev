@@ -37,7 +37,7 @@ HTML, CSS e JavaScript puros, sem etapa de build. O conteúdo é escrito em Pyth
 | `ferramentas/arte/` | a arte de giz, desenhada por código |
 | `js/python/` | o worker e o programa que roda os testes da pessoa |
 | `js/jogo/quadros.js` | bilhete, diff e editor de Python |
-| `supabase/esquema.sql` | tabela do progresso para quem usa a conta opcional |
+| `supabase/esquema.sql` | tabela do progresso para quem usa a conta |
 
 ## Testes
 
