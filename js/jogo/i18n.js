@@ -61,7 +61,7 @@ const T = {
     rodape: 'Collie.dev faz parte da Code Fauna. Gratuito e de código aberto. A fazenda e os personagens são fictícios, e o Ajudante é uma simulação.', privacidade: 'Privacidade', termosUso: 'Termos de uso', ementa: 'Ementa', codigo: 'Código no GitHub',
     erroCarregar: 'O jogo não terminou de baixar. Pode ter sido a internet.', semArmazenamento: 'Este navegador não deixa guardar o progresso. Dá para jogar, mas ele some ao fechar.',
     combinados: 'Meus combinados', combinadosTx: 'Monte o AGENTS.md do seu projeto', fontes: 'Fontes e limites', raca: 'A border collie de verdade', quemCollie: 'Collie', quemBento: 'Seu Bento', quemNina: 'Nina', quemAjudante: 'O Ajudante',
-    nivelNome1: 'Filhote curioso', nivelNome2: 'Olho no rebanho', nivelNome3: 'Bom de bilhete', nivelNome4: 'Leitor de rastros', nivelNome5: 'Guarda da cerca', nivelNome6: 'Condutor', nivelNome7: 'Mestre pastor',
+    nivelNome1: 'Filhote curioso', nivelNome2: 'Olho no rebanho', nivelNome3: 'Bom de bilhete', nivelNome4: 'Leitor de rastros', nivelNome5: 'Guarda da cerca', nivelNome6: 'Condutor', nivelNome7: 'Mestre pastor', nivelNome8: 'Dono do pasto', nivelNome9: 'Voz do rebanho', nivelNome10: 'Lenda do celeiro',
   },
   en: {
     tentarDeNovo: 'Try again',
@@ -91,7 +91,7 @@ const T = {
     rodape: 'Collie.dev is part of Code Fauna. Free and open source. The farm and its characters are fictional, and the Helper is a simulation.', privacidade: 'Privacy', termosUso: 'Terms of use', ementa: 'Syllabus', codigo: 'Code on GitHub',
     erroCarregar: 'The game didn\'t finish downloading. It may have been the connection.', semArmazenamento: 'This browser won\'t let us save progress. You can play, but it is lost when you close it.',
     combinados: 'My agreements', combinadosTx: 'Build your project\'s AGENTS.md', fontes: 'Sources and limits', raca: 'The real border collie', quemCollie: 'Collie', quemBento: 'Seu Bento', quemNina: 'Nina', quemAjudante: 'The Helper',
-    nivelNome1: 'Curious pup', nivelNome2: 'Eye on the flock', nivelNome3: 'Good with briefs', nivelNome4: 'Track reader', nivelNome5: 'Fence keeper', nivelNome6: 'Drover', nivelNome7: 'Master shepherd',
+    nivelNome1: 'Curious pup', nivelNome2: 'Eye on the flock', nivelNome3: 'Good with briefs', nivelNome4: 'Track reader', nivelNome5: 'Fence keeper', nivelNome6: 'Drover', nivelNome7: 'Master shepherd', nivelNome8: 'Keeper of the pasture', nivelNome9: 'Voice of the flock', nivelNome10: 'Barn legend',
   },
 };
 
