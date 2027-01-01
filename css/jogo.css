@@ -107,3 +107,11 @@ dialog { border: 28px solid #0000; border-image: url(../img/moldura.webp) 46 / 2
 .trecho-mapa { position: relative; } .trecho-mapa:has(> .marco-anda) { z-index: 3; }
 .marco-anda { position: absolute; z-index: 3; left: -3%; top: 33%; width: 25%; pointer-events: none; } .marco-anda img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 3px #0006); }
 @media (max-width: 720px) { .marco-anda { left: 0; top: 20%; width: 27%; } }
+
+/* conquista nova: o medalhão de giz é esfregado no quadro em três passadas; uma vez só */
+.novas li > :first-child { animation: giz-esfrega 0.9s linear 0.35s both; }
+.novas li:nth-child(2) > :first-child { animation-delay: 0.8s; }
+.novas li:nth-child(3) > :first-child { animation-delay: 1.25s; }
+@keyframes giz-esfrega { 0% { opacity: 0; transform: translateX(-16px) rotate(-7deg); } 25% { opacity: .35; transform: translateX(12px) rotate(5deg); } 50% { opacity: .6; transform: translateX(-9px) rotate(-4deg); } 75% { opacity: .85; transform: translateX(5px) rotate(2deg); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .novas li > :first-child { animation: none; } }
+.sem-movimento .novas li > :first-child { animation: none; }
