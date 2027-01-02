@@ -32,7 +32,7 @@ telefone=phone numero=number numeros=numbers cadastro=register codigo=code letra
 fila=queue vaga=slot vagas=slots cabe=fits cabem=fit lotado=full_up lotacao=capacity rota=route rotas=routes distancia=distance parada=stop paradas=stops
 maximo=maximum minimo=minimum quanto=how_much quantos=how_many quantas=how_many pagar=pay receber=receive credito=credit saldo=balance extrato=statement
 la=wool tosa=shearing tosar=shear origem=source destino=target visita=visit visitas=visits agenda=schedule reserva=booking reservas=bookings
-base=base cada=each todos=all_of todas=all_of alguma=some outro=other outra=other mesmo=same mesma=same soltar=release prender=pen presas=penned soltas=loose
+espec=spec base=base cada=each todos=all_of todas=all_of alguma=some outro=other outra=other mesmo=same mesma=same soltar=release prender=pen presas=penned soltas=loose
 util=useful uteis=useful regiao=region perto=near longe=far gratis=free pronto=ready pronta=ready feito=done feita=done tarefa=task tarefas=tasks
 nascimento=birth nasceu=born meses=months anos=years peso_medio=average_weight ganho=gain perda=loss animal=animal animais=animals tipo=kind tipos=kinds
 validar=validate valido=valid valida=valid invalido=invalid confere=checks conferir=check certo=right errado=wrong passou=passed falhou=failed
@@ -159,7 +159,7 @@ def campo(id, rot, *ops, varios=False, ini=None, limite=None, nota=None):
     if nota: d["nota"] = nota
     return d
 
-def cena(se, ok=False, porque=None, trilha=None, diff=None, saida=None, prova=None):
+def cena(se, ok=False, porque=None, trilha=None, diff=None, saida=None, prova=None, arquivo=None):
     """O que volta quando o bilhete bate com `se`. A primeira cena que servir vale; a última tem se=[]."""
     assert ok or porque, se
     d = {"se": [list(x) for x in se]}
@@ -168,12 +168,13 @@ def cena(se, ok=False, porque=None, trilha=None, diff=None, saida=None, prova=No
     if trilha: d["trilha"] = [[k, t] for k, t in trilha]
     if diff: d["diff"] = {"arquivo": diff["arquivo"], "linhas": diff["linhas"]}
     if saida: d["saida"] = saida["texto"] if "tipo" in saida else saida
+    if arquivo: d["arquivo"] = {"arquivo": arquivo[0], "codigo": arquivo[1]}
     if prova: d["prova"] = [[t, bool(k)] for t, k in prova]
     return d
 
-def mesa(enunciado, campos, cenas, solucao, explica, pistas, titulo=None, espera=None, botao=None, contexto=None):
+def mesa(enunciado, campos, cenas, solucao, explica, pistas, titulo=None, espera=None, botao=None, contexto=None, espec=None):
     assert cenas[-1]["se"] == [], enunciado
-    return _base("mesa", enunciado, explica, pistas, contexto, campos=campos, cenas=cenas, solucao=solucao, titulo=titulo, espera=espera, botao=botao)
+    return _base("mesa", enunciado, explica, pistas, contexto, campos=campos, cenas=cenas, solucao=solucao, titulo=titulo, espera=espera, botao=botao, espec=espec)
 
 def caso(nome, depois="", antes="", espera="passa", porque=None):
     return {"nome": nome, "antes": cod(antes), "depois": cod(depois), "espera": espera, **({"porque": porque} if porque else {})}
@@ -185,13 +186,15 @@ def python(enunciado, arquivo, inicial, casos, solucao, explica, pistas, fixo=No
 
 def termo(t, d): return {"t": t, "d": d}
 
-def missao(id, titulo, quem, abertura, ideia, termos, etapas, transf, regra, revisao, combinado=None, desafio=False):
+def missao(id, titulo, quem, abertura, ideia, termos, etapas, transf, regra, revisao, combinado=None, desafio=False, extra=False):
+    """extra=True: entrou depois do lançamento (ferramentas/extras.py). Não tranca nada nem conta para o certificado."""
     assert quem in ("collie", "bento", "nina", "ajudante")
-    assert len(etapas) == 2 and all(r["tipo"] == "escolha" for r in revisao) and revisao, id
+    assert (len(etapas) == 2 or extra) and all(r["tipo"] == "escolha" for r in revisao) and revisao, id
     d = {"id": id, "mundo": int(id[1:3]), "titulo": titulo, "quem": quem, "abertura": abertura, "ideia": ideia, "termos": termos,
          "etapas": etapas, "transf": transf, "regra": regra, "revisao": revisao}
     if combinado: d["combinado"] = combinado
     if desafio: d["desafio"] = True
+    if extra: d["extra"] = True
     return d
 
 # ---------- mundos e atos (a ordem e os atos vêm do GDD e de conteudo/site.json) ----------

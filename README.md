@@ -11,11 +11,12 @@ Jogo gratuito para aprender a **programar com agentes de IA** sem perder o contr
 ## O que tem
 
 - **12 mundos, 36 missões e um projeto final**: o que é evidência, bilhete, contexto, leitura de diff, testes, depuração, código antigo, permissões, instrução escondida e pacote falso, custo, vários agentes e entrega.
+- **Missões extras**, que entraram depois e não contam para o certificado: “Boa especificação”, no mundo 3.
 - **O Ajudante, um agente simulado**: a pessoa muda o bilhete ou a cerca e vê o que volta. Nenhuma IA roda no jogo, e ele diz isso.
 - **Python de verdade no navegador** (Pyodide, em um worker): a pessoa escreve testes que precisam pegar versões erradas do código.
 - **Meus combinados**: cada missão rende uma instrução, e no fim a pessoa baixa o próprio `AGENTS.md`.
 - Português e inglês, celular e computador, teclado e leitor de tela, sem instalar nada. Certificado gratuito de 14 horas.
-- Nenhuma ferramenta comercial é recomendada. As fontes ficam em “Fontes e limites”, com data.
+- Nenhuma ferramenta comercial é recomendada: três são apresentadas, com data, em uma missão extra. As fontes ficam em “Fontes e limites”, com data.
 
 ## Como rodar
 
@@ -31,6 +32,7 @@ HTML, CSS e JavaScript puros, sem etapa de build. O conteúdo é escrito em Pyth
 | Pasta | O que tem |
 | --- | --- |
 | `ferramentas/ato1.py` a `ato4.py`, `projeto_final.py` | missões e projeto, em PT e EN |
+| `ferramentas/extras.py` | missões extras, fora das 36 do certificado |
 | `ferramentas/conteudo.py` | peças de conteúdo e o glossário que traduz o código das missões |
 | `ferramentas/gerar_conteudo.py` | gera `conteudo/jogo.json` |
 | `ferramentas/gerar_paginas.py` | gera `index.html`, `ementa/`, `aulas/` e `404.html` |

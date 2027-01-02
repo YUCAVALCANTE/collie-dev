@@ -114,7 +114,7 @@ const TIPOS = {
           const err = esc[i] !== g.it.cat;
           g.fs.classList.toggle('errado', err);
           g.fs.querySelector('.cl-aviso')?.remove();
-          if (err) { const c = ex.categorias.find(k => k.id === esc[i]); g.fs.querySelector('legend').append(h('span', { class: 'cl-aviso' }, h('span', { 'aria-hidden': 'true' }, '✕ '), c ? L(`não é ${curtoGrupo(c).toLowerCase()}`, `not ${curtoGrupo(c).toLowerCase()}`) : L('classificação errada', 'wrong group'))); }
+          if (err) { const c = ex.categorias.find(k => k.id === esc[i]); g.fs.querySelector('legend').append(h('span', { class: 'cl-aviso' }, h('span', { 'aria-hidden': 'true' }, '✕ '), c ? L(`não é “${curtoGrupo(c)}”`, `not “${curtoGrupo(c)}”`) : L('classificação errada', 'wrong group'))); }
         });
         if (!erradas.length) return { ok: true };
         const nomes = erradas.map(g => `“${tx(g.it.texto).replace(/\*/g, '')}”`).join(erradas.length > 2 ? '; ' : L(' e ', ' and '));

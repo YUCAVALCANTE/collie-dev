@@ -8,6 +8,7 @@ import { montarExercicio, contexto } from './exercicios.js';
 import { guia } from './mascote.js';
 import { som } from './sons.js';
 import { ev } from './metricas.js';
+import { comExtras, extrasDe } from './progresso.js';
 
 export const INTERV = [1, 1, 3, 7, 16, 35];
 const POR_SESSAO = 5;
@@ -16,7 +17,7 @@ const diaDe = ms => Math.floor((ms - new Date(ms).getTimezoneOffset() * 60000) /
 // Fichas de revisão: as perguntas de revisão de cada missão e as etapas de escolha única
 export function itensDisponiveis(C) {
   const st = E.estado(), itens = [];
-  for (const mid of C.ordem) {
+  for (const mid of comExtras(C)) {
     const def = C.missoes[mid], reg = st.missoes[mid];
     if (!reg?.concluida) continue;
     const desde = reg.concluidaEm ? diaDe(reg.concluidaEm) : E.hoje() - 1;
@@ -53,7 +54,7 @@ export function telaRevisao(C, raiz) {
     const x = montarExercicio(it.ex);
     const ret = h('div', { class: 'retorno', hidden: true });
     let tentou = false;
-    const mw = C.mundos.find(m => m.missoes.includes(it.mid));
+    const mw = C.mundos.find(m => [...m.missoes, ...extrasDe(m)].includes(it.mid));
     limpar(F.corpo).append(
       mw ? cena(mw.numero, 'pronto', 'cena-mini') : null,
       h('p', { class: 'kicker' }, `${t('revisao')}${treino ? L(' · treino livre', ' · free practice') : ''} · ${i + 1}/${fila.length}`, ' · ', tx(C.missoes[it.mid].titulo)),

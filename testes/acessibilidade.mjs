@@ -63,6 +63,7 @@ for (const [rot, disp] of telas) {
     await ir('#/'); await auditar(p, n('início'));
     await p.locator('.topo-acoes .botao-icone:not(.conta-btn)').first().click(); await p.locator('dialog.ajustes').waitFor(); await auditar(p, n('ajustes')); await p.keyboard.press('Escape');
     await ir('#/mundo/7'); await auditar(p, n('mundo aberto'));
+    await ir('#/mundo/3'); await auditar(p, n('mundo com missão extra'));
     await ir('#/diario'); await auditar(p, n('caderno'));
     await ir('#/conquistas'); await auditar(p, n('selos'));
     for (const r of ['combinados', 'raca', 'fontes']) { await ir(`#/${r}`); await auditar(p, n(r)); }
