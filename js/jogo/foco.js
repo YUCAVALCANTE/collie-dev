@@ -37,6 +37,8 @@ export function abrirFoco(raiz, { fechar = '#/', rotuloFechar } = {}) {
   const x = h('a', { class: 'foco-fechar', href: fechar, 'aria-label': rotuloFechar || L('Fechar e voltar ao mapa', 'Close and go back to the map') }, h('span', { 'aria-hidden': 'true' }, '✕'));
   cf.addEventListener('click', confirmar(L('Sair para a Code Fauna', 'Go to Code Fauna')));
   x.addEventListener('click', confirmar(L('Sair para o mapa', 'Go to the map')));
+  // clique duplo anda um passo só: o segundo clique não vale para o botão que nasceu no lugar
+  botoes.addEventListener('click', e => { if (e.detail > 1) { e.stopPropagation(); e.preventDefault(); } }, true);
   limpar(raiz).append(h('div', { class: 'foco' },
     h('header', { class: 'foco-topo' },
       cf,
