@@ -43,7 +43,7 @@ export function telaMissao(C, raiz, id) {
     F.progresso(passo / total, { atual: passo + 1, total }); som.pagina();
     const p = passos[passo];
     F.pedirConfirmacao(p !== 'abertura');
-    if (palavras) palavras.open = p === 'abertura' || largo();
+    if (palavras) palavras.open = (p === 'abertura' && !mi.extra) || largo();
     if (p === 'abertura') abertura(); else if (p === 'transf') exercicio(mi.transf, true); else if (p === 'regra') regra(); else exercicio(mi.etapas[p], false, p);
   }
 
