@@ -15,7 +15,7 @@ import { telaCertificado } from './certificado.js';
 import { telaCombinados, telaRaca, telaFontes } from './paginas.js';
 import { calcularConquistas, selo } from './conquistas.js';
 import { fecharFoco } from './foco.js';
-import { situacao, mundoLiberado, feitasNoMundo, proximaMissao, totalFeitas, dominio } from './progresso.js';
+import { feita, situacao, mundoLiberado, feitasNoMundo, proximaMissao, totalFeitas, dominio, extrasDe } from './progresso.js';
 import { iniciarMetricas } from './metricas.js';
 import { iniciarConta, botaoConta, usuario, telaDeConsulta } from './conta.js';
 
@@ -108,11 +108,12 @@ function pasto() {
   const prox = proximaMissao(C), tudo = totalFeitas(C) >= C.ordem.length, comecou = Object.keys(E.estado().missoes).length;
   const ato = k => h('li', { class: `ato ato-${k}` }, h('h3', { class: 'ato-nome' }, h('span', {}, t('ato', { n: k })), ' ', tx(C.atos[k - 1].nome), h('small', {}, tx(C.atos[k - 1].frase))),
     h('ol', { class: 'trechos' }, C.mundos.filter(m => m.ato === k).map(m => {
-      const lib = mundoLiberado(C, m), f = feitasNoMundo(m), n = m.missoes.length, nn = String(m.numero).padStart(2, '0'), aqui = prox && m.missoes.includes(prox);
+      const lib = mundoLiberado(C, m), f = feitasNoMundo(m), n = m.missoes.length, nn = String(m.numero).padStart(2, '0'), aqui = prox && C.missoes[prox].mundo === m.numero, ex = extrasDe(m);
       const estado = f === n ? 'pronto' : lib ? 'traco' : 'tracejado';
       const corpo = [cena(m.numero, estado), aqui ? h('span', { class: 'tr-aqui' }, comecou ? L('você está aqui', 'you are here') : L('comece aqui', 'start here')) : null,
         h('span', { class: 'tr-nome' }, h('b', {}, `${nn}. ${nomeMundo(m.numero)}`), h('span', { class: 'tr-tema' }, tx(m.tema)),
-          h('span', { class: 'tr-riscos', 'aria-hidden': 'true' }, m.missoes.map((_, i) => h('i', { class: i < f ? 'feita' : '' }))), h('span', { class: 'visualmente-oculto' }, `. ${lib ? t('missoesDe', { a: f, b: n }) : t('travado', { n: String(m.numero - 1).padStart(2, '0') })}`))];
+          h('span', { class: 'tr-riscos', 'aria-hidden': 'true' }, m.missoes.map((_, i) => h('i', { class: i < f ? 'feita' : '' }))), h('span', { class: 'visualmente-oculto' }, `. ${lib ? t('missoesDe', { a: f, b: n }) : t('travado', { n: String(m.numero - 1).padStart(2, '0') })}`),
+          f === n && ex.length ? h('span', { class: 'tr-extra' }, ex.every(feita) ? L('missão extra feita', 'extra mission done') : L('+ 1 missão extra', '+ 1 extra mission')) : null)];
       return h('li', { class: `trecho-mapa ${lib ? estado : 'fechado'}`, 'data-mundo': m.numero }, lib ? h('a', { href: `#/mundo/${m.numero}` }, corpo) : h('div', { class: 'tr-in' }, corpo), aqui ? viajante() : null);
     })));
   return h('section', { class: 'mapa', 'aria-labelledby': 'mapa-t' }, h('div', { class: 'mapa-tit' }, h('h2', { id: 'mapa-t' }, t('estante')), h('p', {}, t('estanteTx'))),
@@ -145,8 +146,8 @@ function telaMundo(n) {
   limpar(raiz).append(h('div', { class: 'pagina larga' }, h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')),
     h('article', { class: 'papel mundo' }, h('div', { class: 'mundo-topo' }, h('figure', { class: 'mundo-fig', 'aria-hidden': 'true' }, cena(m.numero, pronto ? 'pronto' : 'traco'), bicho(C.missoes[m.missoes[m.missoes.length - 1]].quem)),
       h('div', {}, h('p', { class: 'kicker' }, `${t('ato', { n: m.ato })} · ${tx(C.atos[m.ato - 1].nome)} · ${t('mundo', { n: String(m.numero).padStart(2, '0') })}`), h('h1', { tabindex: '-1' }, nomeMundo(m.numero)), h('p', { class: 'mundo-tema' }, tx(m.tema)), rico(m.missao, 'p', { class: 'lead' }))),
-      h('ol', { class: 'sumario' }, m.missoes.map((id, i) => { const mi = C.missoes[id], sit = situacao(C, id), d = dominio(C, id), rot = t(sit === 'concluida' ? 'jogarDeNovo' : sit === 'emAndamento' ? 'retomar' : 'jogar');
-        return h('li', { class: sit }, h('span', { class: 'cap-n', 'aria-hidden': 'true' }, String(i + 1)), h('div', { class: 'cap-tx' }, h('p', { class: 'cap-tit' }, tx(mi.titulo), mi.desafio ? h('span', { class: 'tag' }, t('desafioAto')) : null), h('p', { class: 'small' }, sit === 'travada' ? L('Abre depois da anterior', 'Opens after the previous one') : t(sit), d ? ` · ${t(`nivel${d}`)}` : '')),
+      h('ol', { class: 'sumario' }, [...m.missoes, ...extrasDe(m)].map((id, i) => { const mi = C.missoes[id], sit = situacao(C, id), d = dominio(C, id), rot = t(sit === 'concluida' ? 'jogarDeNovo' : sit === 'emAndamento' ? 'retomar' : 'jogar');
+        return h('li', { class: sit }, h('span', { class: 'cap-n', 'aria-hidden': 'true' }, mi.extra ? '+' : String(i + 1)), h('div', { class: 'cap-tx' }, h('p', { class: 'cap-tit' }, tx(mi.titulo), mi.desafio ? h('span', { class: 'tag' }, t('desafioAto')) : mi.extra ? h('span', { class: 'tag' }, L('Extra', 'Extra')) : null), h('p', { class: 'small' }, sit === 'travada' ? mi.extra ? L('Abre quando as três acabarem. Não conta para o certificado', 'Opens once the three are done. It doesn\'t count towards the certificate') : L('Abre depois da anterior', 'Opens after the previous one') : mi.extra ? `${t(sit)} · ${L('não conta para o certificado', 'doesn\'t count towards the certificate')}` : t(sit), d ? ` · ${t(`nivel${d}`)}` : '')),
           sit === 'travada' ? null : h('a', { class: `btn mini ${sit === 'concluida' ? 'vazado' : 'giz'}`, href: `#/missao/${id}`, 'aria-label': `${rot}: ${tx(mi.titulo)}` }, rot)); })),
       h('section', { class: 'sabe' }, h('h2', {}, t('vaiSaber')), rico(m.sabe))), rodape()));
   raiz.querySelector('h1').focus();
@@ -154,9 +155,9 @@ function telaMundo(n) {
 
 // ---------- caderno da lousa: as regras das missões concluídas e as palavras de cada mundo ----------
 function telaDiario() {
-  const feita = id => E.estado().missoes[id]?.concluida, mundos = C.mundos.filter(m => m.missoes.some(feita));
+  const mundos = C.mundos.filter(m => m.missoes.some(feita) || extrasDe(m).some(feita));
   limpar(raiz).append(h('div', { class: 'pagina' }, h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante')), h('article', { class: 'papel' }, h('h1', { tabindex: '-1' }, t('diario')),
-    mundos.length ? mundos.map(m => h('section', { class: 'regra-mundo' }, h('h2', {}, cena(m.numero, 'pronto', 'cena-mini'), `${String(m.numero).padStart(2, '0')} · ${nomeMundo(m.numero)}`), h('ul', {}, m.missoes.filter(feita).map(id => h('li', {}, h('b', {}, tx(C.missoes[id].titulo)), rico(C.missoes[id].regra), h('details', {}, h('summary', {}, t('termos')), h('dl', {}, C.missoes[id].termos.map(x => h('div', {}, h('dt', {}, tx(x.t)), h('dd', {}, rico(x.d, 'span')))))))))))
+    mundos.length ? mundos.map(m => h('section', { class: 'regra-mundo' }, h('h2', {}, cena(m.numero, 'pronto', 'cena-mini'), `${String(m.numero).padStart(2, '0')} · ${nomeMundo(m.numero)}`), h('ul', {}, [...m.missoes, ...extrasDe(m)].filter(feita).map(id => h('li', {}, h('b', {}, tx(C.missoes[id].titulo)), rico(C.missoes[id].regra), h('details', {}, h('summary', {}, t('termos')), h('dl', {}, C.missoes[id].termos.map(x => h('div', {}, h('dt', {}, tx(x.t)), h('dd', {}, rico(x.d, 'span')))))))))))
       : fala('collie', h('p', {}, L('O caderno ainda está em branco. Cada missão concluída deixa aqui o seu combinado.', 'The notebook is still blank. Each mission you complete leaves its agreement here.')))), rodape()));
   raiz.querySelector('h1').focus();
 }
@@ -195,7 +196,7 @@ rota.vezes = 0;
 async function baixar() {
   while (!C) {
     try {
-      const r = await fetch('conteudo/jogo.json?v=1');
+      const r = await fetch('conteudo/jogo.json?v=2');
       if (!r.ok) throw new Error(String(r.status));
       C = await r.json();
     } catch {

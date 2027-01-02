@@ -115,3 +115,5 @@ dialog { border: 28px solid #0000; border-image: url(../img/moldura.webp) 46 / 2
 @keyframes giz-esfrega { 0% { opacity: 0; transform: translateX(-16px) rotate(-7deg); } 25% { opacity: .35; transform: translateX(12px) rotate(5deg); } 50% { opacity: .6; transform: translateX(-9px) rotate(-4deg); } 75% { opacity: .85; transform: translateX(5px) rotate(2deg); } 100% { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .novas li > :first-child { animation: none; } }
 .sem-movimento .novas li > :first-child { animation: none; }
+.tr-extra { font: 400 1.05rem/1.2 var(--tit); color: var(--amarelo, #f2d16b); margin-top: .25rem; } .fim-extra { margin-top: 1rem; }
+.md-tit { color: var(--azul); font-weight: 700; }
