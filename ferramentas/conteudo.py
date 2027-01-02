@@ -159,7 +159,7 @@ def campo(id, rot, *ops, varios=False, ini=None, limite=None, nota=None):
     if nota: d["nota"] = nota
     return d
 
-def cena(se, ok=False, porque=None, trilha=None, diff=None, saida=None, prova=None):
+def cena(se, ok=False, porque=None, trilha=None, diff=None, saida=None, prova=None, arquivo=None):
     """O que volta quando o bilhete bate com `se`. A primeira cena que servir vale; a última tem se=[]."""
     assert ok or porque, se
     d = {"se": [list(x) for x in se]}
@@ -168,12 +168,13 @@ def cena(se, ok=False, porque=None, trilha=None, diff=None, saida=None, prova=No
     if trilha: d["trilha"] = [[k, t] for k, t in trilha]
     if diff: d["diff"] = {"arquivo": diff["arquivo"], "linhas": diff["linhas"]}
     if saida: d["saida"] = saida["texto"] if "tipo" in saida else saida
+    if arquivo: d["arquivo"] = {"arquivo": arquivo[0], "codigo": arquivo[1]}
     if prova: d["prova"] = [[t, bool(k)] for t, k in prova]
     return d
 
-def mesa(enunciado, campos, cenas, solucao, explica, pistas, titulo=None, espera=None, botao=None, contexto=None):
+def mesa(enunciado, campos, cenas, solucao, explica, pistas, titulo=None, espera=None, botao=None, contexto=None, espec=None):
     assert cenas[-1]["se"] == [], enunciado
-    return _base("mesa", enunciado, explica, pistas, contexto, campos=campos, cenas=cenas, solucao=solucao, titulo=titulo, espera=espera, botao=botao)
+    return _base("mesa", enunciado, explica, pistas, contexto, campos=campos, cenas=cenas, solucao=solucao, titulo=titulo, espera=espera, botao=botao, espec=espec)
 
 def caso(nome, depois="", antes="", espera="passa", porque=None):
     return {"nome": nome, "antes": cod(antes), "depois": cod(depois), "espera": espera, **({"porque": porque} if porque else {})}

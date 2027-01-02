@@ -64,7 +64,7 @@ export function mesa(ex) {
   const n = ++serie; let v = inicialDe(ex), solto = null, travado = false;
   const volta = h('div', { class: 'ms-volta' }), entradas = [], barras = {};
   const mudou = () => { if (solto) { volta.classList.add('velha'); solto = null; aviso.hidden = false; } pesa(); };
-  const aviso = h('p', { class: 'ms-aviso', hidden: true }, L('Você mudou o bilhete. Solte o Ajudante de novo para ver o que muda.', 'You changed the brief. Send the Helper again to see what changes.'));
+  const aviso = h('p', { class: 'ms-aviso', hidden: true }, ex.espec ? L('Você mudou o arquivo. Solte de novo para ver o que muda.', 'You changed the file. Send it again to see what changes.') : L('Você mudou o bilhete. Solte o Ajudante de novo para ver o que muda.', 'You changed the brief. Send the Helper again to see what changes.'));
   const campos = ex.campos.map((c, ci) => {
     const nome = `ms${n}-${ci}`;
     const ops = c.ops.map((o, i) => { const id = `${nome}-${i}`, inp = h('input', { type: c.varios ? 'checkbox' : 'radio', name: nome, id, value: o.id, onchange: () => { v[c.id] = c.varios ? c.ops.filter((_, k) => ent[k].checked).map(q => q.id) : o.id; mudou(); } }); return [inp, h('label', { for: id }, rico(o.t, 'span'), o.peso ? h('small', { class: 'ms-peso' }, L(`${o.peso} linhas`, `${o.peso} lines`)) : null)]; });
@@ -80,13 +80,13 @@ export function mesa(ex) {
     const f = falta(); aviso.hidden = true;
     if (f.length) { limpar(volta).append(h('p', { class: 'ms-vazia', role: 'status' }, L(`Falta escolher: ${f.map(c => tx(c.rot)).join(', ')}.`, `Still to choose: ${f.map(c => tx(c.rot)).join(', ')}.`))); anunciar(volta.textContent); return; }
     solto = cenaDe(ex, v); volta.classList.remove('velha');
-    limpar(volta).append(h('div', { class: 'ms-cena' }, solto.trilha ? quadroTrilha(solto.trilha) : null, solto.diff ? quadroDiff(solto.diff) : null, solto.saida ? quadroSaida(solto.saida) : null, solto.prova ? varal(solto.prova) : null));
+    limpar(volta).append(h('div', { class: 'ms-cena' }, solto.trilha ? quadroTrilha(solto.trilha) : null, solto.diff ? quadroDiff(solto.diff) : null, solto.saida ? quadroSaida(solto.saida) : null, solto.prova ? varal(solto.prova) : null, solto.arquivo ? quadroCodigo(solto.arquivo) : null));
     anunciar(L('O Ajudante voltou. Leia o que ele trouxe.', 'The Helper is back. Read what it brought.'));
     volta.scrollIntoView({ block: 'nearest', behavior: document.documentElement.classList.contains('sem-movimento') ? 'auto' : 'smooth' });
   }
   limpar(volta).append(h('div', { class: 'ms-vazia' }, h('img', { src: 'img/ajudante.webp', alt: '', width: 320, height: 320 }), h('p', {}, ex.espera ? tx(ex.espera) : L('O Ajudante está esperando o bilhete.', 'The Helper is waiting for the brief.'))));
   const el = h('div', { class: 'mesa' }, h('div', { class: 'ms-bilhete' }, h('p', { class: 'q-tit' }, ex.titulo ? tx(ex.titulo) : L('O bilhete', 'The brief')), campos,
-    h('button', { type: 'button', class: 'btn azul ms-soltar', onclick: soltar }, ex.botao ? tx(ex.botao) : L('Soltar o Ajudante', 'Send the Helper')), h('p', { class: 'small ms-sim' }, L('Simulação: aqui o mesmo bilhete dá sempre o mesmo resultado. Um agente real varia mais.', 'Simulation: here the same brief always gives the same result. A real agent varies more.'))), h('div', { class: 'ms-lado' }, aviso, volta));
+    h('button', { type: 'button', class: 'btn azul ms-soltar', onclick: soltar }, ex.botao ? tx(ex.botao) : L('Soltar o Ajudante', 'Send the Helper')), h('p', { class: 'small ms-sim' }, ex.espec ? L('Simulação: aqui o mesmo arquivo dá sempre o mesmo resultado. Um agente real varia mais.', 'Simulation: here the same file always gives the same result. A real agent varies more.') : L('Simulação: aqui o mesmo bilhete dá sempre o mesmo resultado. Um agente real varia mais.', 'Simulation: here the same brief always gives the same result. A real agent varies more.'))), h('div', { class: 'ms-lado' }, aviso, volta));
   por(v); solto = null; aviso.hidden = true;
   return {
     el, focar: () => el.querySelector('input'), valores: () => structuredClone(v),
