@@ -23,7 +23,9 @@ export function quadroDiff({ arquivo, linhas }) {
 const VERBO = { le: () => L('leu', 'read'), edita: () => L('mudou', 'edited'), roda: () => L('rodou', 'ran'), plano: () => L('planejou', 'planned'), diz: () => L('disse', 'said'), pede: () => L('pediu', 'asked'), para: () => L('parou', 'stopped') };
 export const quadroTrilha = passos => h('div', { class: 'quadro q-trilha' }, h('p', { class: 'q-tit' }, L('A trilha do Ajudante', 'The Helper\'s trail')), h('ol', { class: 'tr' }, passos.map(([k, x]) => h('li', { class: `tr-${k}` }, h('b', {}, VERBO[k]()), ' ', rico(x, 'span')))));
 export const quadroSaida = (txt, titulo) => h('div', { class: 'quadro q-saida' }, h('p', { class: 'q-tit' }, titulo ? tx(titulo) : L('No terminal', 'In the terminal')), h('pre', { class: 'saida', tabindex: '0', role: 'region', 'aria-label': L('Saída do terminal', 'Terminal output') }, tx(txt)));
-export const quadroCodigo = c => h('figure', { class: 'quadro q-codigo' }, h('figcaption', {}, h('code', {}, tx(c.arquivo))), trecho(tx(c.codigo), L(`Código de ${tx(c.arquivo)}`, `Code of ${tx(c.arquivo)}`)));
+export const quadroCodigo = c => h('figure', { class: 'quadro q-codigo' }, h('figcaption', {}, h('code', {}, tx(c.arquivo))), /\.md$/.test(tx(c.arquivo)) ? texto(c) : trecho(tx(c.codigo), L(`Código de ${tx(c.arquivo)}`, `Code of ${tx(c.arquivo)}`)));
+// um .md é texto, não Python: só os títulos ganham destaque
+const texto = c => h('pre', { class: 'trecho', tabindex: '0', role: 'region', 'aria-label': L(`Texto de ${tx(c.arquivo)}`, `Text of ${tx(c.arquivo)}`) }, tx(c.codigo).split('\n').flatMap(l => [/^#/.test(l) ? h('b', { class: 'md-tit' }, l) : l, '\n']));
 const varal = (itens, titulo) => h('div', { class: 'quadro q-varal' }, h('p', { class: 'q-tit' }, titulo || L('O varal de provas', 'The proof line')), h('ul', { class: 'varal' }, itens.map(([x, ok, extra]) => h('li', { class: ok ? 'passou' : 'nao' }, h('span', { class: 'vr-m', 'aria-hidden': 'true' }, ok ? '✓' : '✕'), h('span', {}, oculto(ok ? L('Certo: ', 'OK: ') : L('Problema: ', 'Problem: ')), rico(x, 'span'), extra ? h('small', {}, extra) : null)))));
 
 // ---------- caçar no diff ----------

@@ -116,3 +116,4 @@ dialog { border: 28px solid #0000; border-image: url(../img/moldura.webp) 46 / 2
 @media (prefers-reduced-motion: reduce) { .novas li > :first-child { animation: none; } }
 .sem-movimento .novas li > :first-child { animation: none; }
 .tr-extra { font: 400 1.05rem/1.2 var(--tit); color: var(--amarelo, #f2d16b); margin-top: .25rem; } .fim-extra { margin-top: 1rem; }
+.md-tit { color: var(--azul); font-weight: 700; }

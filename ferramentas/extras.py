@@ -25,7 +25,8 @@ M.append(missao("m03d", L("Boa especificação", "A good spec"), "nina",
               prova=[(L("O limite é o mesmo nas três conversas", "The limit is the same in all three conversations"), True), (L("Só veio o que foi pedido", "Only what was asked came back"), True), (L("Decisão da Nina foi tomada pela Nina", "Nina's decision was made by Nina"), True)],
               arquivo=(L("espec/tosa.md", "spec/shearing.md"), L("""# Agenda de tosa
 ## Para quê
-A Nina e o vizinho marcam sem se atropelar.
+A Nina e o vizinho marcam
+sem se atropelar.
 ## Regra
 No máximo 4 tosas por dia.
 Exemplo: com 4 marcadas, a quinta é
@@ -35,19 +36,24 @@ Cobrança e mensagem para o vizinho.
 ## Em aberto
 Quem pode cancelar? A Nina decide.
 ## Aceite
-O 4º pedido do dia entra. O 5º é recusado.""", """# Shearing schedule
+O 4º pedido do dia entra.
+O 5º é recusado.""", """# Shearing schedule
 ## What for
-Nina and the neighbour book without clashing.
+Nina and the neighbour book
+without clashing.
 ## Rule
 At most 4 shearings a day.
-Example: with 4 booked, the fifth is
-refused, with a message on screen.
+Example: with 4 booked, the
+fifth is refused, with a
+message on screen.
 ## Out of scope
-Payments and messages to the neighbour.
+Payments and messages
+to neighbours.
 ## Open questions
 Who can cancel? Nina decides.
 ## Acceptance
-The day's 4th request goes in. The 5th is refused.""")))],
+The day's 4th request goes in.
+The 5th is refused.""")))],
         {"regra": "clara", "fora": "dito", "aberto": "pergunta"},
         L("Escrever **o que ainda não se sabe** é a parte que mais falta nas especificações. Ela troca um palpite escondido por uma pergunta. Quando a Nina responder, a resposta entra no arquivo, e a próxima conversa já começa sabendo.",
           "Writing down **what isn't known yet** is the part most often missing from specs. It swaps a hidden guess for a question. Once Nina answers, the answer goes into the file, and the next conversation starts out knowing it."),
