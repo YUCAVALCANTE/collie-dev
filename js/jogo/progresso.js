@@ -3,8 +3,13 @@ import * as E from './estado.js';
 
 export const feita = id => !!E.estado().missoes[id]?.concluida;
 const passou = id => feita(id) || !!E.estado().missoes[id]?.pulada;
+// Missões extras (entraram depois do lançamento): abrem quando as três do mundo terminam. Ficam fora de C.ordem, então não trancam
+// nada e não contam para o projeto, para os selos de parte nem para o certificado.
+export const extrasDe = mundo => mundo.extras || [];
+export const comExtras = C => C.mundos.flatMap(m => [...m.missoes, ...extrasDe(m)]);
 // As missões abrem em ordem; o teste "Já sei um pouco" libera um ato inteiro.
 export function liberada(C, id) {
+  if (C.missoes[id].extra) return feita(id) || passou(C.mundos[C.missoes[id].mundo - 1].missoes.at(-1));
   const i = C.ordem.indexOf(id);
   return i <= 0 || passou(C.ordem[i - 1]) || passou(id);
 }

@@ -78,6 +78,27 @@ await p.goto(`${BASE}#/certificado`);
 await p.locator('.certificado').waitFor();
 ok((await p.locator('.cert-texto').textContent()).includes('36 missões'), 'certificado com as 36 missões');
 
+// missão extra: aberta para quem terminou, fora da conta do certificado; feita, entra no caderno e nos combinados
+const EXTRAS = C.mundos.flatMap(m => m.extras || []);
+for (const id of EXTRAS) {
+  const n = C.missoes[id].mundo;
+  await p.goto(`${BASE}#/mundo/${n}`); await p.locator('.sumario li').nth(3).waitFor();
+  ok(await p.locator(`.sumario a[href="#/missao/${id}"]`).count() === 1 && /Extra/.test(await p.locator('.sumario li').nth(3).textContent()), `${id}: aparece como extra, já aberta`);
+  await jogarMissao(p, BASE, id);
+  ok(/missão extra/.test(await p.locator('.fim').textContent()), `${id}: o fim diz que é extra`);
+  await p.goto(`${BASE}#/certificado`); ok((await p.locator('.cert-texto').textContent()).includes('36 missões'), 'com a extra, o certificado segue com as 36 missões');
+  await p.goto(`${BASE}#/diario`); await p.locator('.regra-mundo').first().waitFor();
+  ok((await p.locator('.regra-mundo').nth(n - 1).locator('li').count()) === 4, `${id}: a regra entra no caderno`);
+}
+// a extra fica fechada até o mundo dela terminar, e o fim da terceira missão convida sem obrigar
+{ const c6 = await b.newContext({ locale: 'pt-BR' }); await cdn(c6); const g = await c6.newPage(); g.setDefaultTimeout(8000);
+  const ids = C.ordem.slice(0, 8), feita = { etapas: {}, previsoes: {}, erros: [], concluida: true, concluidaEm: 1, passo: 0 };
+  await g.addInitScript(([c, ids, f]) => { if (!localStorage.getItem(c)) localStorage.setItem(c, JSON.stringify({ v: 1, missoes: Object.fromEntries(ids.map(i => [i, f])) })); }, [CHAVE, ids, feita]);
+  await g.goto(`${BASE}#/missao/m03d`); await g.locator('.entrada h1').waitFor(); ok(true, 'extra fechada antes da hora volta ao mapa');
+  await jogarMissao(g, BASE, 'm03c');
+  ok(await g.locator('.fim-extra a[href="#/missao/m03d"]').count() === 1 && await botao(g, 'Próxima missão').count() === 1, 'o fim do mundo 3 convida para a extra e deixa seguir');
+  await c6.close(); }
+
 // os combinados: viram um AGENTS.md que fica no aparelho e pode ser baixado
 await p.goto(`${BASE}#/combinados`); await p.locator('.cb-op').first().waitFor();
 await p.locator('#cb-projeto').fill('Loja da Ana'); await p.locator('.cb-op input').first().uncheck();

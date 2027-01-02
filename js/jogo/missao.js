@@ -8,7 +8,7 @@ import { montarExercicio, contexto } from './exercicios.js';
 import { guia } from './mascote.js';
 import { som, vozDoBicho } from './sons.js';
 import { ev } from './metricas.js';
-import { dominio, liberada } from './progresso.js';
+import { dominio, liberada, extrasDe, feita, proximaMissao } from './progresso.js';
 import { idsGanhas, novasDesde, avisoNovas } from './conquistas.js';
 
 const XP_ETAPA = 10, XP_TRANSF = 20, XP_MISSAO = 25;
@@ -48,7 +48,7 @@ export function telaMissao(C, raiz, id) {
   }
 
   function abertura() {
-    limpar(F.corpo).append(h('div', { class: 'cena-topo' }, cena(mundo.numero, 'pronto')), kicker(L(`missão ${mundo.missoes.indexOf(id) + 1}`, `mission ${mundo.missoes.indexOf(id) + 1}`)), h('h1', { tabindex: '-1' }, tx(mi.titulo)),
+    limpar(F.corpo).append(h('div', { class: 'cena-topo' }, cena(mundo.numero, 'pronto')), kicker(mi.extra ? L('missão extra', 'extra mission') : L(`missão ${mundo.missoes.indexOf(id) + 1}`, `mission ${mundo.missoes.indexOf(id) + 1}`)), h('h1', { tabindex: '-1' }, tx(mi.titulo)),
       fala(mi.quem, rico(mi.abertura)), mi.aparte ? fala(mi.aparte.quem, rico(mi.aparte.texto)) : null,
       h('section', { class: 'ideia' }, h('h2', {}, t('ideia')), ricoBlocos(mi.ideia)));
     dizer(retomou ? t('retomando') : L('Leia o caso com calma. Quando quiser, comece.', 'Read the case at your own pace. Start when you like.'));
@@ -136,15 +136,17 @@ export function telaMissao(C, raiz, id) {
     F.progresso(1, { atual: total, total, fim: true }); som.fim();
     setTimeout(() => { if (F.corpo.isConnected && F.corpo.querySelector('.fim')) vozDoBicho(); }, 2100); // depois da música, o bicho comemora
     const d = dominio(C, id), novas = novasDesde(C, E.estado(), ganhasAntes);
-    const prox = C.ordem[C.ordem.indexOf(id) + 1], feitas = mundo.missoes.filter(m => E.estado().missoes[m]?.concluida).length;
+    const prox = mi.extra ? proximaMissao(C) : C.ordem[C.ordem.indexOf(id) + 1], feitas = mundo.missoes.filter(m => E.estado().missoes[m]?.concluida).length;
     const pronto = feitas === mundo.missoes.length, falta = mundo.missoes.length - feitas;
+    const extra = !mi.extra && pronto ? extrasDe(mundo).find(x => !feita(x)) : null; // convite: quem não quiser, segue sem ela
     const quem = mi.quem === 'collie' ? ['nina', 'bento'][mundo.numero % 2] : mi.quem;
     limpar(F.corpo).append(h('div', { class: 'fim' },
       h('figure', { class: 'fim-cena', 'aria-hidden': 'true' }, cena(mundo.numero, pronto ? 'pronto' : 'traco'), bicho(quem, 'fim-bicho'), h('span', { class: 'po-giz' }, Array.from({ length: 14 }, () => h('i')))),
-      kicker(), h('h1', { tabindex: '-1' }, pronto ? L(`${nomeMundo(mundo.numero)} ganhou cor!`, `${nomeMundo(mundo.numero)} is in full colour!`) : t('fimTitulo')),
+      kicker(), h('h1', { tabindex: '-1' }, pronto && !mi.extra ? L(`${nomeMundo(mundo.numero)} ganhou cor!`, `${nomeMundo(mundo.numero)} is in full colour!`) : t('fimTitulo')),
       h('p', { class: 'fim-xp' }, xpGanho ? t('fimXp', { n: xpGanho }) : L('Sem XP novo: esta você já tinha feito.', 'No new XP: you had done this one before.')), avisoNovas(novas),
-      h('p', {}, pronto ? L('As três missões estão feitas e este trecho do pasto ganhou cor na lousa.', 'All three missions are done and this stretch of pasture is in full colour on the board.') : L(`${falta === 1 ? 'Falta uma missão' : `Faltam ${falta} missões`} para este trecho ganhar cor.`, `${falta} more mission${falta > 1 ? 's' : ''} until this stretch gets its colour.`)),
-      h('div', { class: `marca-missao d${d}` }, h('b', {}, t('fimNivel', { n: t(`nivel${d}`) })), h('p', {}, t(`nivelExp${d}`)))));
+      h('p', {}, mi.extra ? L('Esta era uma missão extra: fica no seu caderno e na revisão.', 'This was an extra mission: it stays in your notebook and in the review.') : pronto ? L('As três missões estão feitas e este trecho do pasto ganhou cor na lousa.', 'All three missions are done and this stretch of pasture is in full colour on the board.') : L(`${falta === 1 ? 'Falta uma missão' : `Faltam ${falta} missões`} para este trecho ganhar cor.`, `${falta} more mission${falta > 1 ? 's' : ''} until this stretch gets its colour.`)),
+      h('div', { class: `marca-missao d${d}` }, h('b', {}, t('fimNivel', { n: t(`nivel${d}`) })), h('p', {}, t(`nivelExp${d}`))),
+      extra ? h('p', { class: 'fim-extra' }, L('Este mundo tem uma missão extra: ', 'This world has an extra mission: '), h('a', { href: `#/missao/${extra}` }, tx(C.missoes[extra].titulo)), L('. Não conta para o certificado.', '. It doesn\'t count towards the certificate.')) : null));
     if (palavras) palavras.open = false;
     dizer(prox ? L(`A próxima: “${tx(C.missoes[prox].titulo)}”`, `Up next: “${tx(C.missoes[prox].titulo)}”`) : L('O pasto inteiro está na lousa. Falta trazer o rebanho para casa!', 'The whole pasture is on the board. Now bring the flock home!')); reagir('feliz');
     limpar(F.botoes).append(botao(t('paraEstante'), 'vazado', () => { location.hash = '#/'; }),

@@ -6,7 +6,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 C = json.loads((RAIZ / "conteudo/jogo.json").read_text(encoding="utf-8"))
 S = json.loads((RAIZ / "conteudo/site.json").read_text(encoding="utf-8"))["mundos"]
-V = 1  # versão do CSS: suba ao mudar css/
+V = 2  # versão do CSS: suba ao mudar css/
 URL = "https://yucavalcante.com/collie-dev/"
 HORAS = 14
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://*.goatcounter.com; font-src 'self'; "
@@ -96,10 +96,11 @@ def curso(u):
       "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": f"PT{HORAS}H"},
       "offers": {"@type": "Offer", "price": 0, "priceCurrency": "BRL", "category": "Free"},
       "syllabusSections": [{"@type": "Syllabus", "name": f"Mundo {m['numero']} · {S[m['numero'] - 1]['nome_pt']}", "description": m["tema"]["pt"]} for m in C["mundos"]]}
+TODAS = lambda m: m["missoes"] + m.get("extras", [])  # com as missões extras, que não entram na conta das 36
 NM, NQ = len(C["mundos"]), len(C["ordem"])
 saida = {}
 # ---------- o jogo
-lista = "\n".join(f'      <li><a href="aulas/{m["numero"]:02d}/">{e(S[m["numero"] - 1]["nome_pt"])}: {e(m["tema"]["pt"])}</a> ' + "; ".join(e(C["missoes"][i]["titulo"]["pt"]) for i in m["missoes"]) + "</li>" for m in C["mundos"])
+lista = "\n".join(f'      <li><a href="aulas/{m["numero"]:02d}/">{e(S[m["numero"] - 1]["nome_pt"])}: {e(m["tema"]["pt"])}</a> ' + "; ".join(e(C["missoes"][i]["titulo"]["pt"]) for i in TODAS(m)) + "</li>" for m in C["mundos"])
 saida["index.html"] = cabeca("", "", "Curso de programação com agentes de IA, grátis · Collie.dev", "Aprenda a programar com agentes de IA sem perder o controle: pedir direito, revisar, testar e dizer não. Jogo gratuito, em português.", curso(URL), jogo=True) + f'''<body>
 <a class="pular" href="#app">Pular para o conteúdo / Skip to content</a>
 <header id="topo" class="topo"></header>
@@ -122,7 +123,7 @@ saida["index.html"] = cabeca("", "", "Curso de programação com agentes de IA, 
 # ---------- a ementa: a lousa do celeiro, com os doze trechos do pasto
 def trecho(m):
     n = m["numero"]; w = S[n - 1]
-    itens = "".join(f"<li>{d('span', C['missoes'][i]['titulo'])}</li>" for i in m["missoes"])
+    itens = "".join(f"<li>{d('span', C['missoes'][i]['titulo'])}{' (' + vai('missão extra', 'extra mission') + ')' if C['missoes'][i].get('extra') else ''}</li>" for i in TODAS(m))
     return f'''<li class="trecho-em" id="mundo-{n}">
   <div class="te-arte">{img("../", f"cena-{n:02d}-pronto.webp", 620, 446)}</div>
   <article><h3>{vai(f"{n:02d}. " + w["nome_pt"], f"{n:02d}. " + w["nome"])}</h3>
@@ -142,7 +143,7 @@ gente = [("collie", 480, 675, "Collie", "Collie", "Border collie de giz. Conduz,
 cast = "".join(f'<li>{img("../", f"{g[0]}.webp", g[1], g[2])}<div><h3>{vai(g[3], g[4])}</h3>{duas("p", g[5], g[6])}</div></li>' for g in gente)
 perg = [("Preciso saber programar?", "Do I need to know how to program?", "Um pouco de Python: variáveis, listas, dicionários e funções. Se ainda não tem, comece pelo Coral.py, também gratuito, e volte depois.", "A little Python: variables, lists, dictionaries and functions. If you're not there yet, start with Coral.py, also free, and come back."),
  ("Preciso pagar ou instalar uma ferramenta de IA?", "Do I have to pay for or install an AI tool?", "Não. O Ajudante é uma simulação e o Python roda no navegador. Nada do que você escreve vai para um serviço de IA.", "No. The Helper is a simulation and Python runs in your browser. Nothing you write goes to an AI service."),
- ("Qual ferramenta o curso ensina?", "Which tool does the course teach?", "Nenhuma em especial. As ferramentas mudam todo mês; pedir, conferir, limitar e responder pelo resultado servem para todas.", "None in particular. Tools change every month; asking, checking, limiting and answering for the result apply to all of them."),
+ ("Qual ferramenta o curso ensina?", "Which tool does the course teach?", "Nenhuma em especial. As ferramentas mudam todo mês; pedir, conferir, limitar e responder pelo resultado servem para todas. A missão extra do mundo 3 apresenta o Claude Code, o Codex e o Cursor, sem recomendar nenhum.", "None in particular. Tools change every month; asking, checking, limiting and answering for the result apply to all of them. The extra mission in world 3 presents Claude Code, Codex and Cursor, without recommending any."),
  ("Levo algo para o meu projeto?", "Do I take something back to my project?", "Leva. Cada missão rende uma instrução, e no fim você baixa o seu <b>AGENTS.md</b> montado com o que faz sentido para você.", "Yes. Each mission gives you an instruction, and at the end you download your own <b>AGENTS.md</b> with whatever makes sense to you."),
  ("Tem certificado?", "Is there a certificate?", f"Tem, gratuito, de {HORAS} horas, depois das {NQ} missões e do projeto final. Com a sua conta, ele ganha um código de verificação.", f"Yes, a free {HORAS}-hour one, after the {NQ} missions and the final project. With your account it gets a verification code.")]
 bruto = lambda s: s
@@ -185,11 +186,11 @@ def pergunta(x):
     return f'''<div class="aula-pergunta"><p class="ap-q">{d("span", q["enunciado"])}</p><ol type="A">{"".join(f"<li>{d('span', o['texto'])}</li>" for o in q["opcoes"])}</ol><details><summary>{vai("Pense antes de abrir a resposta", "Think before opening the answer")}</summary>{"".join(f"<p><strong>{'ABC'[k]}.</strong> {d('span', o['texto'])}</p>" for k, o in enumerate(q["opcoes"]) if o.get("certa"))}{d("div", q["explica"], "", rico)}</details></div>'''
 def aula(m):
     n = m["numero"]; w = S[n - 1]; nome = w["nome_pt"]; corpo = ""
-    for k, i in enumerate(m["missoes"], 1):
+    for k, i in enumerate(TODAS(m), 1):
         x = C["missoes"][i]; q = x["quem"]
         termos = "".join(f'<dt>{d("span", t["t"])}</dt><dd>{d("span", t["d"])}</dd>' for t in x["termos"])
         corpo += f'''<section class="papel aula-parte" id="{i}">
-  <p class="kicker">{vai(f"Parte {k} de {len(m['missoes'])}", f"Part {k} of {len(m['missoes'])}")}</p><h2>{d("span", x["titulo"])}</h2>
+  <p class="kicker">{vai("Missão extra", "Extra mission") if x.get("extra") else vai(f"Parte {k} de {len(m['missoes'])}", f"Part {k} of {len(m['missoes'])}")}</p><h2>{d("span", x["titulo"])}</h2>
   <div class="fala"><img class="fala-ret" src="../../img/retrato-{q}.webp" alt="" width="200" height="200" loading="lazy"><div class="fala-papel"><p class="fala-quem">{vai(*QUEM[q])}</p>{d("div", x["abertura"], "", rico)}</div></div>
   {d("div", x["ideia"], "aula-ideia", rico)}
   {pergunta(x)}

@@ -4,13 +4,14 @@
 import { t, tx, L, getLang } from './i18n.js';
 import { h, limpar, rico, rodape, bicho, anunciar } from './ui.js';
 import * as E from './estado.js';
+import { comExtras } from './progresso.js';
 
 export const CONFERIDO = '2026-12-29';
 const dataCurta = d => new Intl.DateTimeFormat(getLang() === 'en' ? 'en-GB' : 'pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(d));
 const voltar = () => h('a', { class: 'voltar', href: '#/' }, '‹ ', t('voltarEstante'));
 const fonte = ([n, u]) => h('p', { class: 'fonte' }, L('Fonte: ', 'Source: '), h('a', { href: u, rel: 'noopener' }, n));
 const conferido = () => h('p', { class: 'fonte' }, L('Conferido em ', 'Checked on '), dataCurta(CONFERIDO), '.');
-const verbetes = v => v.map(([a, b, f]) => h('section', { class: 'verbete' }, h('h2', {}, a), rico(b), f ? fonte(f) : null));
+const verbetes = v => v.map(([a, b, ...fs]) => h('section', { class: 'verbete' }, h('h2', {}, a), rico(b), fs.filter(Boolean).map(fonte)));
 
 export function telaFontes(raiz) {
   const V = [
@@ -19,7 +20,9 @@ export function telaFontes(raiz) {
     [L('Sentir que foi mais rápido não é medir', 'Feeling faster isn\'t measuring'), L('No começo de 2025, um experimento da METR com 16 pessoas experientes em projetos que elas já conheciam mediu tarefas 19% mais demoradas com IA, embora elas achassem que tinham ido mais rápido. Em fevereiro de 2026 a própria METR avisou que o quadro provavelmente mudou para melhor, e que os dados novos são fracos demais para cravar quanto. A lição que fica é medir as suas tarefas.', 'In early 2025, a METR experiment with 16 people experienced in projects they already knew measured tasks taking 19% longer with AI, although they believed they had been faster. In February 2026 METR itself said things have probably improved, and that the new data is too weak to say by how much. The lesson that stands is to measure your own tasks.'), ['METR, 02/2026', 'https://metr.org/blog/2026-02-24-uplift-update/']],
     [L('Pacote que não existe', 'Packages that don\'t exist'), L('Um estudo apresentado na USENIX Security 2025 gerou 576 mil trechos de código com 16 modelos. Em média, pelo menos 5,2% dos pacotes citados por modelos comerciais e 21,7% dos citados por modelos abertos não existiam. Alguém pode registrar esses nomes com código malicioso.', 'A study presented at USENIX Security 2025 generated 576,000 code samples with 16 models. On average, at least 5.2% of the packages named by commercial models and 21.7% of those named by open models did not exist. Someone can register those names with malicious code.'), ['USENIX Security 2025', 'https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen']],
     [L('Os riscos dos agentes', 'The risks of agents'), L('O mundo do Lobo segue a lista da OWASP para aplicações com agentes: objetivo sequestrado por texto alheio, ferramenta mal usada, privilégio demais, cadeia de fornecimento, confiança excessiva das pessoas, entre outros.', 'The Wolf world follows OWASP\'s list for agentic applications: goals hijacked by someone else\'s text, tool misuse, excess privilege, supply chain, people trusting too much, among others.'), ['OWASP Top 10 for Agentic Applications', 'https://genai.owasp.org/top-10-for-agentic-applications-2026/']],
-    [L('O arquivo AGENTS.md', 'The AGENTS.md file'), L('É um formato aberto, em texto simples, para dizer a um agente como o projeto funciona. Várias ferramentas leem esse arquivo; confira se a sua lê e qual nome ela espera. É orientação, não é cerca: o que não pode acontecer precisa de permissão bloqueada, não só de um pedido.', 'It\'s an open, plain-text format for telling an agent how a project works. Several tools read it; check whether yours does and which name it expects. It is guidance, not a fence: what must not happen needs a blocked permission, not just a request.'), ['agents.md', 'https://agents.md/']]];
+    [L('O arquivo AGENTS.md', 'The AGENTS.md file'), L('É um formato aberto, em texto simples, para dizer a um agente como o projeto funciona. Várias ferramentas leem esse arquivo; confira se a sua lê e qual nome ela espera. É orientação, não é cerca: o que não pode acontecer precisa de permissão bloqueada, não só de um pedido.', 'It\'s an open, plain-text format for telling an agent how a project works. Several tools read it; check whether yours does and which name it expects. It is guidance, not a fence: what must not happen needs a blocked permission, not just a request.'), ['agents.md', 'https://agents.md/']],
+    [L('Três agentes, nenhuma recomendação', 'Three agents, no recommendation'), L('A missão extra do mundo 3 apresenta o Claude Code, o Codex e o Cursor, que passou a se chamar Grok Build em 30 de novembro de 2026. O jogo não tem ligação com nenhuma dessas empresas. Nomes, arquivos e preços mudam rápido: esta lista foi conferida em 2 de janeiro de 2027.', 'The extra mission in world 3 presents Claude Code, Codex and Cursor, which was renamed Grok Build on 30 November 2026. The game has no ties to any of these companies. Names, files and prices change fast: this list was checked on 2 January 2027.'),
+      ['Claude Code', 'https://code.claude.com/docs/en/memory'], ['Codex', 'https://developers.openai.com/codex/guides/agents-md'], ['Grok Build', 'https://grok.com/news/cursor-is-now-grok-build']]];
   limpar(raiz).append(h('div', { class: 'pagina' }, voltar(), h('article', { class: 'papel' }, h('h1', { tabindex: '-1' }, t('fontes')), h('p', { class: 'lead' }, L('De onde vêm os números do jogo, e o que ele não promete. Este assunto muda rápido: olhe a data.', 'Where the game\'s numbers come from, and what it doesn\'t promise. This subject moves fast: look at the date.')), verbetes(V), conferido()), rodape()));
   raiz.querySelector('h1').focus();
 }
@@ -40,7 +43,7 @@ const base = () => ({ projeto: '', rodar: '', testar: '', proibido: '', extra: '
 const ler = () => { try { const j = JSON.parse(localStorage.getItem(CHAVE)); if (j && typeof j === 'object') return { ...base(), ...j }; } catch { /* sem armazenamento */ } return base(); };
 
 export function telaCombinados(C, raiz) {
-  const K = ler(), feita = id => !!E.estado().missoes[id]?.concluida, todos = C.ordem.filter(id => C.missoes[id].combinado);
+  const K = ler(), feita = id => !!E.estado().missoes[id]?.concluida, todos = comExtras(C).filter(id => C.missoes[id].combinado);
   if (!Array.isArray(K.marcados)) K.marcados = null; // null = acompanha o que a pessoa já concluiu
   const marcado = id => (K.marcados ? K.marcados.includes(id) : feita(id));
   const guardar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(K)); } catch { /* sem armazenamento */ } };
@@ -60,7 +63,7 @@ export function telaCombinados(C, raiz) {
   const campo = (k, rot, ex) => { const i = h('input', { id: `cb-${k}`, type: 'text', autocomplete: 'off', maxlength: '160', value: K[k], oninput: () => { K[k] = i.value; guardar(); pintar(); } }); return h('div', { class: 'cb-campo' }, h('label', { for: `cb-${k}` }, rot), i, h('small', {}, L('Exemplo: ', 'Example: '), ex)); };
   const grupo = (a, i) => { const ids = todos.filter(id => C.mundos[C.missoes[id].mundo - 1].ato === i + 1);
     return h('fieldset', { class: 'cb-grupo' }, h('legend', {}, tx(a.combinados)), ids.map(id => { const c = h('input', { type: 'checkbox', id: `cb-${id}`, onchange: () => { const at = todos.filter(marcado); K.marcados = c.checked ? [...at, id] : at.filter(x => x !== id); guardar(); pintar(); } }); c.checked = marcado(id);
-      return h('div', { class: 'cb-op' }, c, h('label', { for: `cb-${id}` }, rico(C.missoes[id].combinado, 'span'), feita(id) ? null : h('small', { class: 'novo' }, ' ', L(`(aparece no mundo ${C.missoes[id].mundo})`, `(comes up in world ${C.missoes[id].mundo})`)))); })); };
+      return h('div', { class: 'cb-op' }, c, h('label', { for: `cb-${id}` }, rico(C.missoes[id].combinado, 'span'), feita(id) ? null : h('small', { class: 'novo' }, ' ', L(`(aparece ${C.missoes[id].extra ? 'na missão extra do' : 'no'} mundo ${C.missoes[id].mundo})`, `(comes up in ${C.missoes[id].extra ? 'the extra mission of ' : ''}world ${C.missoes[id].mundo})`)))); })); };
   limpar(raiz).append(h('div', { class: 'pagina' }, voltar(), h('article', { class: 'papel' }, h('h1', { tabindex: '-1' }, t('combinados')),
     h('p', { class: 'lead' }, L('Monte aqui o arquivo de instruções do seu projeto. Ele já vem com o que você aprendeu nas missões; tire o que não serve e complete com o que só você sabe.', 'Build your project\'s instruction file here. It starts with what you learned in the missions; drop what doesn\'t fit and add what only you know.')),
     h('p', { class: 'small' }, L('O que você escreve fica só neste aparelho. Não ponha senha nem chave aqui: este arquivo vai junto com o código.', 'What you type stays on this device only. Don\'t put passwords or keys here: this file travels with the code.')),
